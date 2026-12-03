@@ -1,19 +1,8 @@
-<div align="center">
-
-<img src="./blackmint-logo.png" width="80" height="80" alt="BlackMint Logo" />
-
 # BlackMint API
 
 **Real-time Solana wallet intelligence and market data, over REST.**
 
-[![License](https://img.shields.io/badge/license-MIT-C8FF00?style=flat-square)](LICENSE)
-[![Built on Solana](https://img.shields.io/badge/built%20on-Solana-9945FF?style=flat-square&logo=solana)](https://solana.com)
-
-</div>
-
----
-
-> Query any Solana wallet's on-chain risk profile, transaction history, and holdings — plus live market data — with a single API key. Free to start, no signup fee, no credit card. Upgrade only if you need a higher request rate.
+> Query any Solana wallet's on-chain risk profile, transaction history and holdings, plus live market data, with a single API key. Free to start, no signup fee, no credit card. Higher-rate plans (Premium and Pro) are opening soon.
 
 ---
 
@@ -23,6 +12,7 @@
 - [Authentication](#authentication)
 - [Rate Limits](#rate-limits)
 - [Endpoints](#endpoints)
+- [Risk Score](#risk-score)
 - [Errors](#errors)
 - [Notes](#notes)
 
@@ -30,12 +20,12 @@
 
 ## Quick Start
 
-**1. Get a key** — connect your wallet on BlackMint, sign in, and generate a key from the API tab. It's free, instant, and requires no subscription.
+**1. Get a key.** Connect your wallet on [BlackMint](https://blackmint.app), sign in, and generate a key from the API tab. It's free and instant.
 
 **2. Make a request:**
 
 ```bash
-curl <your-api-host>/api/wallet/{address}/risk \
+curl https://api.blackmint.app/api/wallet/{address}/risk \
   -H "Authorization: Bearer bm_live_your_key_here"
 ```
 
@@ -53,7 +43,7 @@ curl <your-api-host>/api/wallet/{address}/risk \
 }
 ```
 
-That's it — no OAuth flow, no client registration, no approval wait.
+No OAuth flow, no client registration, no approval wait.
 
 ---
 
@@ -74,15 +64,15 @@ Missing or invalid keys return `401 Unauthorized`.
 
 BlackMint uses a weight-based system: your plan gives you a total request-weight budget per second, and each endpoint costs a fixed weight against it.
 
-| Plan | Price | Weight Budget | Example |
-|---|---|---|---|
-| **Free** | $0 | 5 | ~5 req/sec on a weight-1 endpoint |
-| **Premium** | $250 / year | 20 | ~10 req/sec on a weight-2 endpoint |
-| **Pro** | $750 / year | 50 | ~25 req/sec on a weight-2 endpoint |
+| Plan | Price | Weight Budget | Example | Status |
+|---|---|---|---|---|
+| **Free** | $0 | 5 | ~5 req/sec on a weight-1 endpoint | Available now |
+| **Premium** | $250 / year | 20 | ~10 req/sec on a weight-2 endpoint | Opening soon |
+| **Pro** | $750 / year | 50 | ~25 req/sec on a weight-2 endpoint | Opening soon |
 
 **Requests/sec = your plan's weight budget ÷ the endpoint's weight.**
 
-Going over budget returns a `429 Too Many Requests` response, with a `Retry-After` header telling you how long to wait:
+Going over budget returns a `429 Too Many Requests` response with a `Retry-After` header telling you how many seconds to wait:
 
 ```json
 {
@@ -93,7 +83,7 @@ Going over budget returns a `429 Too Many Requests` response, with a `Retry-Afte
 }
 ```
 
-Paid plans are billed once a year, on-chain in SOL, computed live against the current SOL/USD rate at checkout — you always pay the listed USD price, never a stale SOL amount.
+Paid plans will be billed once a year, on-chain in SOL. The SOL amount is calculated at checkout from the live SOL/USD rate, so you always pay the listed USD price.
 
 ---
 
@@ -103,13 +93,15 @@ Paid plans are billed once a year, on-chain in SOL, computed live against the cu
 |---|---|---|
 | [`GET /wallet/:address/tokens`](#get-walletaddresstokens) | 1 | SPL token holdings and balances |
 | [`GET /wallet/:address/balance`](#get-walletaddressbalance) | 1 | Live SOL balance |
-| [`GET /wallet/:address/risk`](#get-walletaddressrisk) | 2 | BlackMint AI Risk Score (0–100) |
+| [`GET /wallet/:address/risk`](#get-walletaddressrisk) | 2 | BlackMint Risk Score (0-100) |
 | [`GET /wallet/:address/transactions`](#get-walletaddresstransactions) | 2 | Enriched transaction history |
 | [`GET /wallet/:address/risk-history`](#get-walletaddressrisk-history) | 2 | Stored risk score history |
 | [`GET /watchlist/leaderboard/:mint`](#get-watchlistleaderboardmint) | 3 | Top holders for a token |
 | [`GET /market/prices`](#get-marketprices) | 1 | Live BTC/ETH/SOL/BNB/XRP prices |
 | [`GET /market/sentiment`](#get-marketsentiment) | 1 | Fear & Greed index reading |
 | [`GET /market/top`](#get-markettop) | 1 | Top-performing Solana tokens |
+
+All paths are relative to `https://api.blackmint.app/api`.
 
 ---
 
@@ -120,7 +112,7 @@ SPL token holdings and balances for a wallet.
 Request:
 
 ```bash
-curl <your-api-host>/api/wallet/{address}/tokens \
+curl https://api.blackmint.app/api/wallet/{address}/tokens \
   -H "Authorization: Bearer bm_live_..."
 ```
 
@@ -146,12 +138,12 @@ Live SOL balance for a wallet.
 
 ### `GET /wallet/:address/risk`
 
-The BlackMint AI Risk Score for a wallet — built from activity history, transaction failure rate, and portfolio diversification. Never fabricated: if the underlying data source is temporarily unavailable, `score` and `band` return `null` rather than a guessed value.
+The BlackMint Risk Score for a wallet. See [Risk Score](#risk-score) for how it is built and what it means.
 
 Request:
 
 ```bash
-curl <your-api-host>/api/wallet/{address}/risk \
+curl https://api.blackmint.app/api/wallet/{address}/risk \
   -H "Authorization: Bearer bm_live_..."
 ```
 
@@ -184,7 +176,7 @@ Response:
 
 ### `GET /wallet/:address/transactions`
 
-Enriched transaction history — swaps, transfers, staking, and failed transactions.
+Enriched transaction history: swaps, transfers, staking, and failed transactions.
 
 ---
 
@@ -229,11 +221,28 @@ Top-performing Solana tokens right now.
 
 ---
 
+## Risk Score
+
+The BlackMint Risk Score runs from 0 to 100. **A higher score means more risk signals were found in the wallet's observable on-chain behaviour.** It is a heuristic indicator built from four weighted factors:
+
+| Factor | Weight | What it looks at |
+|---|---|---|
+| Activity History | 25% | How long the wallet's recent activity spans |
+| Activity Level | 20% | How many recent transactions were analysed |
+| Failed Transactions | 30% | The share of recent transactions that failed |
+| Diversification | 25% | How many distinct fungible tokens the wallet holds |
+
+Each factor is scored from 0 to 100 and combined using the weights above. Every response includes the individual factors and the stats behind them, so you can see exactly how a score was reached.
+
+The score is a heuristic based on observable on-chain behaviour. It is not a guarantee, a scam verdict, or financial advice.
+
+---
+
 ## Errors
 
 | Status | Meaning |
 |---|---|
-| `400` | Invalid request — usually a malformed wallet/token address |
+| `400` | Invalid request, usually a malformed wallet or token address |
 | `401` | Missing or invalid API key |
 | `404` | Resource not found |
 | `429` | Rate limit exceeded for your plan |
@@ -243,7 +252,7 @@ Top-performing Solana tokens right now.
 
 ## Notes
 
-- Every response is built from live on-chain and market sources — nothing is simulated, cached indefinitely, or estimated.
-- Store your API key securely. BlackMint only ever stores a hash of it — the plaintext key is shown once, at creation, and can't be retrieved again.
+- Responses are built from live on-chain and market data sources. Market responses may be cached for a short time, and say so in a `cached` field.
+- Store your API key securely. BlackMint only stores a hash of it. The plaintext key is shown once, at creation, and can't be retrieved again.
 - Endpoints and response shapes may evolve. Check the [Changelog](CHANGELOG.md) for updates.
 - Found a bug or want an endpoint added? [Open an issue](https://github.com/BlackMintLabs/blackmint/issues).
