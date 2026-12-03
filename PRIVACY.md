@@ -1,126 +1,118 @@
 # Privacy Policy
 
 **Effective Date:** July 2026
-**Last Updated:** October 2026
+**Last Updated:** December 2026
 
 ## 1. Introduction
 
-BlackMint ("the platform"), is committed to protecting your privacy. This Privacy Policy explains what data we collect, how we use it, and your rights regarding that data. By using the Platform, you agree to the practices described in this policy.
+BlackMint ("the Platform") is committed to protecting your privacy. This policy explains what data we collect, how we use it, and your rights. By using the Platform, you agree to the practices described here.
 
 ---
 
 ## 2. What Data We Collect
 
-BlackMint collects minimal data necessary to operate the Platform:
+We collect the minimum data needed to run the Platform.
 
-**Wallet Address**
-When you connect your Solana wallet and sign in, we store your wallet address. This is your identity on the Platform — we do not collect your name, email address, or any other personally identifiable information.
+**Wallet address.** When you connect your Solana wallet and sign in, we store your wallet address. It is your identity on the Platform. We do not ask for your name, email or payment card details. Wallet addresses can sometimes be linked to a person, and anything you type into AI Assistant messages or case notes is stored with your account, so please do not enter personal details about other people.
 
-**Subscription Data**
-If you upgrade your API access, we store your subscription tier, start date, and expiry date. Payment is verified on-chain via transaction signature — we do not store payment card details, bank details, or any financial information.
+**Subscription data.** If you upgrade your API access, we store your subscription tier, start date and expiry date. Payment is verified on-chain from the transaction signature. We do not store card, bank or other financial details.
 
-**Usage Data**
-We store data you actively create on the Platform, including:
-- Wallet addresses you add to your watchlist
-- Wallet monitors you set up for Telegram alerts
-- Risk scores generated for wallets you analyse
-- API keys you generate (stored as cryptographic hashes only)
-- AI conversation history (stored to provide conversation continuity)
-- Search history (stored locally in your browser)
+**Data you create.** We store the wallet addresses you add to your watchlist or wallet monitors, risk score history for wallets you analyse, API keys you generate (stored as hashes only), your AI conversation history, and the data described in the Investigate section below. Recent search history is stored in your own browser.
 
-**Telegram Data**
-If you connect your Telegram account for alerts, we store your Telegram chat ID and username to deliver notifications. We do not store the content of messages sent via Telegram.
+**Telegram data.** If you connect Telegram for alerts, we store your Telegram chat ID and username so we can deliver notifications. We do not store the content of messages. Linking Telegram is temporarily switched off while we rebuild the alerts bot.
 
-**Technical Data**
-Standard server logs including request timestamps, IP addresses, and error messages are collected for security and performance monitoring. These are retained for a limited period and are not used for profiling or marketing.
+**Technical data.** Standard server logs, including request timestamps, IP addresses and error messages, are collected for security and performance monitoring. They are kept for a limited period and are not used for profiling or marketing.
 
 ---
 
 ## 3. How We Use Your Data
 
-We use the data we collect solely to:
+We use your data only to:
 
-- Authenticate your wallet and maintain your session
-- Deliver the Platform's features — transaction history, risk scoring, whale tracking, alerts, and the AI Assistant are available to every connected wallet at no charge
-- Verify API subscription payments on-chain, for users who choose to upgrade their API rate limits
-- Send Telegram alerts for wallets you have chosen to monitor
-- Improve the reliability and performance of the Platform
-- Comply with applicable legal obligations
+- authenticate your wallet and maintain your session
+- deliver the Platform's features: risk scoring, transaction history, whale tracking, Investigate and the AI Assistant are available to every connected wallet at no charge
+- verify API subscription payments on-chain, for users who choose to upgrade their API rate limits
+- send Telegram alerts for wallets you choose to monitor, when alerts are available
+- improve the reliability and performance of the Platform
+- comply with applicable legal obligations
 
-We do not sell, rent, or share your data with third parties for marketing purposes.
-
----
-
-## 4. Third-Party Services
-
-BlackMint uses the following third-party services to operate the Platform. Each processes data according to their own privacy policies:
-
-- **Helius** — Solana blockchain data and RPC. Wallet addresses and transaction data are sent to Helius to retrieve on-chain information.
-- **Anthropic** — AI-powered risk recommendations and the AI Assistant. Wallet analysis context is sent to Anthropic's API to generate insights.
-- **CoinGecko** — Market price and token data. No personal data is sent to CoinGecko.
-- **alternative.me** — Fear and Greed market sentiment data. No personal data is sent to alternative.me.
-- **Vercel** — Frontend hosting. Standard web request logs may be collected by Vercel.
-- **Railway** — Backend infrastructure hosting. Server logs are retained by Railway according to their data retention policy.
+We do not sell, rent or share your data with third parties for marketing purposes.
 
 ---
 
-## 5. Data Retention
+## 4. Investigate (Trace, AI Assistant and Cases)
 
-We retain your data for as long as your account is active. If you stop using the Platform, your data remains stored unless you request deletion. We will delete your account data within 30 days of a verified deletion request submitted via our GitHub repository.
+When you use Investigate we process the wallet addresses you enter, the trace settings you choose, the questions you send to the AI Assistant and the answers it gives, and the case names, notes, findings and links you save. We also process public blockchain data about those wallets.
 
-Blockchain transaction data (payment signatures used to verify subscriptions) is public on the Solana blockchain and cannot be deleted, as it is stored by the decentralised network.
+We use this only to provide the feature you asked for. We do not use your cases to build profiles of people or to sell them. Blockchain data comes from our data provider, and AI Assistant questions are sent to our AI provider to produce an answer.
 
----
+Cases stay in your account until you delete them. Deleting a case in the app removes it and everything in it.
 
-## 6. Security
+Wallet addresses can sometimes be linked to a person, and notes can contain personal data you choose to enter. Please only enter information you are entitled to use, and do not save personal details about other people.
 
-We implement industry-standard security measures including:
-
-- HTTPS encryption for all data in transit
-- API keys stored as SHA-256 hashes — plaintext keys are never stored
-- Wallet authentication via cryptographic signature verification — we never handle private keys
-- On-chain payment verification with replay protection
-
-No system is 100% secure. You are responsible for protecting access to your wallet and any API keys you generate.
+If you are in the UK, you can also complain to the Information Commissioner's Office (ico.org.uk).
 
 ---
 
-## 7. Your Rights
+## 5. Third-Party Services
 
-Depending on your jurisdiction, you may have the right to:
+BlackMint uses these services to operate. Each processes data under its own privacy policy.
 
-- **Access** the data we hold about you
-- **Correct** inaccurate data
-- **Delete** your account and associated data
-- **Object** to certain types of processing
-- **Portability** of your data in a machine-readable format
-
-To exercise any of these rights, please open an issue on our GitHub repository at **github.com/BlackMintLabs/blackmint**.
-
----
-
-## 8. Cookies and Local Storage
-
-BlackMint uses browser local storage to store your authentication token and recent search history. This data is stored entirely on your device and is not transmitted to our servers except as part of authenticated API requests. We do not use tracking cookies or advertising cookies.
+- **Helius** provides Solana blockchain data. Wallet addresses and transaction data are sent to Helius to retrieve on-chain information.
+- **Anthropic** provides the AI features. Wallet analysis context and your AI Assistant questions are sent to Anthropic's API to generate answers.
+- **CoinGecko** provides market price and token data. No personal data is sent.
+- **alternative.me** provides Fear and Greed sentiment data. No personal data is sent.
+- **Vercel** hosts the frontend. Standard web request logs may be collected by Vercel.
+- **Railway** hosts the backend. Server logs are kept by Railway under its own retention policy.
 
 ---
 
-## 9. Children's Privacy
+## 6. Data Retention
 
-The Platform is not intended for users under the age of 18. We do not knowingly collect data from minors. If you believe a minor has provided data to the Platform, please contact us via GitHub.
+We keep your data while your account is active. We will delete your account data within 30 days of a verified deletion request (see Your Rights).
 
----
-
-## 10. Changes to This Policy
-
-We may update this Privacy Policy from time to time. When we do, we will update the "Last Updated" date at the top of this page. Continued use of the Platform after changes are posted constitutes your acceptance of the updated policy. For significant changes, we will post a notice on our GitHub repository.
+Blockchain data used to verify payments, such as a payment transaction signature, is public on the Solana blockchain and cannot be deleted.
 
 ---
 
-## 11. Contact
+## 7. Security
 
-For any privacy-related questions, requests, or concerns, please open an issue on our GitHub repository at **github.com/BlackMintLabs/blackmint**.
+We use HTTPS encryption for data in transit, store API keys as SHA-256 hashes (plaintext keys are never stored), authenticate through cryptographic wallet signatures (we never handle private keys), and verify payments on-chain with replay protection.
+
+No system is completely secure. You are responsible for protecting your wallet and any API keys you generate.
 
 ---
 
-*BlackMint is a blockchain intelligence platform. We collect the minimum data necessary to deliver our service and never sell your information.*
+## 8. Your Rights
+
+You may have the right to access, correct or delete your data, to object to certain processing, and to receive a copy of your data in a machine-readable format.
+
+To exercise these rights, use the contact page at [blackmint.app/contact](https://blackmint.app/contact). You can also open an issue at [github.com/BlackMintLabs/blackmint](https://github.com/BlackMintLabs/blackmint), but issues there are public, so do not include anything you do not want others to see.
+
+---
+
+## 9. Cookies and Local Storage
+
+BlackMint uses your browser's local storage for your authentication token and recent search history. This data stays on your device and is only sent to our servers as part of authenticated requests. We do not use tracking cookies or advertising cookies.
+
+---
+
+## 10. Children's Privacy
+
+The Platform is not intended for users under 18. We do not knowingly collect data from minors. If you believe a minor has provided data to the Platform, please contact us through the contact page.
+
+---
+
+## 11. Changes to This Policy
+
+We may update this policy from time to time and will change the "Last Updated" date above when we do. Continued use after changes are posted constitutes acceptance. We will announce significant changes on our GitHub repository.
+
+---
+
+## 12. Contact
+
+For privacy questions, requests or concerns, use the contact page at [blackmint.app/contact](https://blackmint.app/contact).
+
+---
+
+*BlackMint is a blockchain intelligence platform. We collect the minimum data needed to deliver the service and never sell your information.*
