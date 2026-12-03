@@ -4,16 +4,16 @@
 
 # BlackMint
 
-**Solana Wallet Intelligence for Serious Traders**
+**Free Solana wallet intelligence**
 
-[![License](https://img.shields.io/badge/license-MIT-C8FF00?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-C8FF00?style=flat-square)](LICENSE.md)
 [![Built on Solana](https://img.shields.io/badge/built%20on-Solana-9945FF?style=flat-square&logo=solana)](https://solana.com)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript)](https://typescriptlang.org)
 
-*See what smart money sees. Act before they move.*
+*See what smart money sees.*
 
-[Report a Bug](https://github.com/BlackMintLabs/blackmint/issues) · [Request a Feature](https://github.com/BlackMintLabs/blackmint/issues)
+[Website](https://blackmint.app) · [X](https://x.com/BlackMintApp) · [Community](https://t.me/BlackMintCommunity) · [Report a Bug](https://github.com/BlackMintLabs/blackmint/issues) · [Request a Feature](https://github.com/BlackMintLabs/blackmint/issues)
 
 </div>
 
@@ -21,37 +21,40 @@
 
 ## What is BlackMint?
 
-BlackMint is a real-time Solana wallet intelligence platform built for traders who want an edge. It gives you deep visibility into on-chain activity — from whale movements to wallet-level risk scoring — all backed by live blockchain data.
+BlackMint is a Solana wallet intelligence platform for ordinary users, independent investigators and small teams. Paste in a wallet address and see what is going on with it: balance, transaction history, risk signals and whale activity, plus an AI Assistant you can ask questions in plain language, all backed by live blockchain data.
 
-**Every feature is free to use.** No sign-ups, no credit cards, no subscription required. Connect your Solana wallet and start in seconds.
+**The app is free to use.** No sign-up and no credit card. Connect your Solana wallet and start in seconds. Daily limits apply to AI features.
 
 ---
 
 ## Features
 
-### Whale Tracker
-Monitor high-value wallets in real time. Build a watchlist of whale addresses, track their SOL balances, and see recent activity at a glance.
-
 ### Risk Score
-On-chain heuristic risk assessment for any Solana wallet. BlackMint analyses activity history, transaction failure rates, and holding concentration to generate a 0–100 risk score, with optional AI-generated recommendations explaining the result in plain English.
+An on-chain heuristic risk assessment for any Solana wallet. BlackMint looks at activity history, activity level, transaction failure rate and token diversification to generate a 0-100 score, with optional AI-generated recommendations that explain the result in plain English. A higher score means more risk signals were found. It is an indicator based on observable on-chain behaviour, not a guarantee, a scam verdict or financial advice.
 
 ### Transaction Intelligence
-Full enriched transaction history powered by Helius. Filter by swaps, transfers, and failed transactions, with token logos, counterparty addresses, and volumes.
+Enriched transaction history powered by Helius. Filter by swaps, transfers and failed transactions, with token logos, counterparty addresses and volumes.
 
 ### Wallet Search
-Analyse any Solana wallet address instantly. Search, compare, and track wallets with a single click. Recent searches are saved locally for quick access.
+Analyse any Solana wallet address instantly. Recent searches are saved locally in your browser for quick access.
+
+### Whale Tracker
+Build a watchlist of high-value wallets, track their SOL balances, and browse the top holders of any token.
+
+### Investigate
+Trace where a wallet's funds went or came from across multiple hops, ask the AI Assistant about what you find, keep your findings in cases, and export a report in which every step links to its transaction on Solscan. Investigate is an investigation aid: it shows on-chain transfers and does not identify who controls a wallet. Desktop only for now.
 
 ### AI Assistant
-AI-powered wallet analysis. Ask questions about any wallet and surface insights from on-chain data in plain English.
-
-### REST API
-Programmatic access to BlackMint's wallet and market data for developers and quant traders. Generate an API key for free and start making requests immediately — wallet balances, token holdings, transaction history, risk scores, market data, and watchlist leaderboards are all available. Higher request-rate tiers are available as a paid upgrade for heavier usage.
+Ask questions about any wallet and get insights from on-chain data in plain English.
 
 ### Market Overview
-Real-time Solana ecosystem market data — top tokens by market cap, 24H price changes, and volume.
+Solana ecosystem market data: top tokens by market cap, 24H price changes and volume, plus a Fear and Greed sentiment gauge.
+
+### REST API
+Programmatic access to wallet and market data for developers. Generate an API key for free and start making requests immediately: wallet balances, token holdings, transaction history, risk scores, risk history, market data and token leaderboards. Higher request-rate plans are opening soon. See [API.md](API.md).
 
 ### Wallet Alerts
-Real-time Telegram notifications when a monitored wallet makes an on-chain move, with a full alert history and simple wallet-monitoring management.
+Telegram notifications when a monitored wallet makes an on-chain move. Alerts are temporarily paused while the alerts bot is rebuilt and will return.
 
 ---
 
@@ -72,34 +75,27 @@ Real-time Telegram notifications when a monitored wallet makes an on-chain move,
 
 ## Pricing
 
-BlackMint itself is free to use — every feature is available to any connected wallet. The only paid option is **API access**, for developers who need a higher request rate than the free tier provides. Pricing follows a simple weight-based model: every plan gets a request-rate budget, and each API endpoint costs a fixed weight against that budget.
+BlackMint itself is free to use. The only paid option is **API access**, for developers who need a higher request rate than the free tier provides. Every plan gets a request-weight budget, and each API endpoint costs a fixed weight against it.
 
-| Plan | Price | Rate Budget |
-|---|---|---|
-| **Free** | $0 | Weight 5 (~5 requests/sec) |
-| **Premium** | $250 / year | Weight 20 (~20 requests/sec) |
-| **Pro** | $750 / year | Weight 50 (~50 requests/sec) |
+| Plan | Price | Rate Budget | Status |
+|---|---|---|---|
+| **Free** | $0 | Weight 5 (about 5 requests/sec on a weight-1 endpoint) | Available now |
+| **Premium** | $250 / year | Weight 20 (about 20 requests/sec on a weight-1 endpoint) | Opening soon |
+| **Pro** | $750 / year | Weight 50 (about 50 requests/sec on a weight-1 endpoint) | Opening soon |
 
-All API payments are on-chain, in SOL, priced live against the current SOL/USD rate at checkout — you always pay the equivalent of the listed USD price, not a fixed SOL amount.
+Paid plans will be billed on-chain in SOL, priced live against the current SOL/USD rate at checkout, so you always pay the equivalent of the listed USD price, not a fixed SOL amount.
 
 ---
 
 ## Getting Started
 
-### Prerequisites
+You need a Solana wallet such as Phantom or Solflare.
 
-- Node.js 18+
-- A Solana wallet (Phantom, Solflare, etc.)
-
-### Connect and Go
-
-1. Connect your Solana wallet
+1. Go to [blackmint.app](https://blackmint.app) and connect your wallet
 2. Sign the authentication message
-3. Every feature is unlocked instantly — no plan selection required
+3. Every feature is available straight away, with no plan selection
 
-### API Access
-
-Generate a free API key from your dashboard to start making requests right away. If you need a higher request rate, upgrade your API plan — payment is confirmed on-chain within seconds.
+For the API, generate a free key from the API tab and follow [API.md](API.md).
 
 ---
 
@@ -114,7 +110,7 @@ blackmint-backend/      -> Express API (Railway)
                         -> Anthropic API (AI)
 ```
 
-The frontend communicates with the backend via a REST API. Authentication uses Sign-In With Solana (SIWS) — your wallet signs a message, the backend verifies the signature and issues a JWT. No passwords are ever used or stored. External API requests authenticate with a generated API key instead, rate-limited according to your plan.
+The frontend talks to the backend over a REST API. Authentication uses Sign-In With Solana (SIWS): your wallet signs a message, the backend verifies the signature and issues a JWT. No passwords are used or stored. External API requests authenticate with a generated API key instead, rate-limited according to your plan.
 
 API subscription payments are verified on-chain by checking the Solana blockchain for a confirmed SOL transfer to the BlackMint treasury wallet worth at least the plan's listed USD price at the time of payment.
 
@@ -122,14 +118,22 @@ API subscription payments are verified on-chain by checking the Solana blockchai
 
 ## Roadmap
 
+**Live**
 - [x] Wallet overview and SOL balance tracking
 - [x] Full transaction history with enriched metadata
-- [x] On-chain risk scoring with AI recommendations
-- [x] Whale watchlist and tracker
+- [x] On-chain risk scoring with optional AI recommendations
+- [x] Whale watchlist and token holder leaderboard
 - [x] AI wallet assistant
-- [x] On-chain SOL subscription payments, USD-pegged with live conversion
-- [x] Telegram bot alerts for monitored wallets
-- [x] Real, working REST API authentication with weight-based rate limiting
+- [x] Investigate: fund tracing, cases and reports
+- [x] REST API with API-key authentication and weight-based rate limiting
+
+**Coming next**
+- [ ] Telegram wallet alerts (paused while the alerts bot is rebuilt)
+- [ ] Paid API plans open for payment
+- [ ] Investigate on mobile
+- [ ] Live 24H and 7D balance changes in the Whale Tracker
+
+**Later**
 - [ ] Portfolio tracking across multiple wallets
 - [ ] Mobile app
 
@@ -137,26 +141,32 @@ API subscription payments are verified on-chain by checking the Solana blockchai
 
 ## Security
 
-- All payments are verified on-chain with replay protection (each transaction signature can only be used once)
-- Wallet authentication uses Sign-In With Solana — we never store private keys
-- API keys are stored as SHA-256 hashes — the plaintext key is only shown once at creation
-- Minimal data is collected — your wallet address is your identity
+- Payments are verified on-chain with replay protection (each transaction signature can only be used once)
+- Wallet authentication uses Sign-In With Solana, and we never store private keys
+- API keys are stored as SHA-256 hashes, and the plaintext key is shown only once at creation
+- We collect minimal data. See [PRIVACY.md](PRIVACY.md) for exactly what
+
+To report a security problem privately, use the contact page at [blackmint.app/contact](https://blackmint.app/contact) rather than a public issue.
 
 ---
 
 ## Contributing
 
-Found a bug or have a feature idea? Open an issue directly on this repository — every bug report, feature request, and question is tracked here in the open.
+Found a bug or have a feature idea? Open an issue on this repository. See [CONTRIBUTING.md](CONTRIBUTING.md) first, and never post a seed phrase, private key or API key in an issue.
+
+---
+
+## Disclaimer
+
+BlackMint shows public on-chain data and heuristic scores for information only. Nothing here is financial, investment or legal advice, and BlackMint does not identify who controls a wallet.
 
 ---
 
 ## License
 
-This repository (documentation, issue tracking, and support) is provided as-is for transparency and community engagement.
+This repository (documentation, issue tracking and support) is released under the MIT License. See [LICENSE.md](LICENSE.md) for the full text.
 
-BlackMint's application source code (frontend and backend) is proprietary and not included in this repository. The MIT license badge above applies only to the contents of this repository itself — the README, documentation, and any code samples shown here.
-
-See [LICENSE](LICENSE) for the full text.
+BlackMint's application source code (frontend and backend) is proprietary and not included in this repository. The MIT license applies only to the contents of this repository itself: the README, documentation and any code samples shown here. It does not cover the BlackMint application, the BlackMint API service, or the BlackMint name and logo.
 
 ---
 
