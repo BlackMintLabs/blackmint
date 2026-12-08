@@ -54,7 +54,7 @@ Solana ecosystem market data: top tokens by market cap, 24H price changes and vo
 Programmatic access to wallet and market data for developers. Generate an API key for free and start making requests immediately: wallet balances, token holdings, transaction history, risk scores, risk history, market data and token leaderboards. Higher request-rate plans are opening soon. See [API.md](API.md).
 
 ### Wallet Alerts
-Telegram notifications when a monitored wallet makes an on-chain move. Alerts are temporarily paused while the alerts bot is rebuilt and will return.
+Telegram notifications when a monitored wallet makes an on-chain move. Connect Telegram from the Alerts tab with a one-time link code, then add wallets through the bot at [@BlackMintAlertsBot](https://t.me/BlackMintAlertsBot). Monitored wallets are checked every minute. Free accounts can monitor a small number of wallets.
 
 ---
 
@@ -126,9 +126,9 @@ API subscription payments are verified on-chain by checking the Solana blockchai
 - [x] AI wallet assistant
 - [x] Investigate: fund tracing, cases and reports
 - [x] REST API with API-key authentication and weight-based rate limiting
+- [x] Telegram wallet alerts
 
 **Coming next**
-- [ ] Telegram wallet alerts (paused while the alerts bot is rebuilt)
 - [ ] Paid API plans open for payment
 - [ ] Investigate on mobile
 - [ ] Live 24H and 7D balance changes in the Whale Tracker
@@ -146,7 +146,7 @@ API subscription payments are verified on-chain by checking the Solana blockchai
 - API keys are stored as SHA-256 hashes, and the plaintext key is shown only once at creation
 - We collect minimal data. See [PRIVACY.md](PRIVACY.md) for exactly what
 
-To report a security problem privately, use the contact page at [blackmint.app/contact](https://blackmint.app/contact) rather than a public issue.
+To report a security problem privately, see [SECURITY.md](SECURITY.md), or use the contact page at [blackmint.app/contact](https://blackmint.app/contact). Please do not open a public issue.
 
 ---
 
