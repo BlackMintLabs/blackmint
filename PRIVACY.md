@@ -19,7 +19,7 @@ We collect the minimum data needed to run the Platform.
 
 **Data you create.** We store the wallet addresses you add to your watchlist or wallet monitors, risk score history for wallets you analyse, API keys you generate (stored as hashes only), your AI conversation history, and the data described in the Investigate section below. Recent search history is stored in your own browser.
 
-**Telegram data.** If you connect Telegram for alerts, we store your Telegram chat ID and username so we can deliver notifications. We do not store the content of messages. Linking Telegram is temporarily switched off while we rebuild the alerts bot.
+**Telegram data.** If you connect Telegram for alerts, we store your Telegram chat ID and your Telegram username (if you have one) so we can deliver notifications. We also keep a history of the alerts we send you, so you can see them in the app. We do not store other messages you send to the bot, apart from the wallet addresses and labels you add as monitors. You can disconnect Telegram at any time from the Alerts page.
 
 **Technical data.** Standard server logs, including request timestamps, IP addresses and error messages, are collected for security and performance monitoring. They are kept for a limited period and are not used for profiling or marketing.
 
@@ -32,7 +32,7 @@ We use your data only to:
 - authenticate your wallet and maintain your session
 - deliver the Platform's features: risk scoring, transaction history, whale tracking, Investigate and the AI Assistant are available to every connected wallet at no charge
 - verify API subscription payments on-chain, for users who choose to upgrade their API rate limits
-- send Telegram alerts for wallets you choose to monitor, when alerts are available
+- send Telegram alerts for wallets you choose to monitor
 - improve the reliability and performance of the Platform
 - comply with applicable legal obligations
 
@@ -62,6 +62,7 @@ BlackMint uses these services to operate. Each processes data under its own priv
 - **Anthropic** provides the AI features. Wallet analysis context and your AI Assistant questions are sent to Anthropic's API to generate answers.
 - **CoinGecko** provides market price and token data. No personal data is sent.
 - **alternative.me** provides Fear and Greed sentiment data. No personal data is sent.
+- **Telegram** delivers alerts if you connect Telegram. Alert messages and your chat with the bot are handled by Telegram under its own privacy policy.
 - **Vercel** hosts the frontend. Standard web request logs may be collected by Vercel.
 - **Railway** hosts the backend. Server logs are kept by Railway under its own retention policy.
 
